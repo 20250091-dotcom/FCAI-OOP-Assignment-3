@@ -1,18 +1,18 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
 #include <iostream>
-// #include "Numerical_XO.h"
+#include "Numerical_XO.h"
 // #include "Infinity_XO.h"
 
-// void play_numerical() {
-//     auto ui = std::make_shared<NumericalUI>();
-//     auto board = std::make_shared<NumericalBoard>();
-//     auto players = ui->setup_players();
-//
-//     bgf::GameEngine<data type> game(board, players, ui);
-//     game.run();
-//
-// }
+ void play_numerical() {
+     auto ui = std::make_shared<NumericalUI>();
+     auto board = std::make_shared<NumericalBoard>();
+     auto players = ui->setup_players();
+
+     bgf::GameEngine<data type> game(board, players, ui);
+     game.run();
+
+ }
 // void play_infinity() {
 //     auto ui = std::make_shared<InfinityUI>();
 //     auto board = std::make_shared<InfinityBoard>();
