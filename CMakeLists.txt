@@ -1,0 +1,11 @@
+
+cmake_minimum_required(VERSION 3.20)
+project(FCAI_OOP_Assignment_3)
+
+set(CMAKE_CXX_STANDARD 17)
+
+add_executable(FCAI_OOP_Assignment_3
+        main.cpp
+        XO_Game.cpp
+        Infinity_XO.cpp
+)
