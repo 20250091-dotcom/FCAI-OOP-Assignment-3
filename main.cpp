@@ -2,26 +2,27 @@
 #include "XO_Game.h"
 #include <iostream>
 #include "Numerical_XO.h"
-// #include "Infinity_XO.h"
+ #include "Infinity_XO.h"
+#include "limits"
 
  void play_numerical() {
      auto ui = std::make_shared<NumericalUI>();
      auto board = std::make_shared<NumericalBoard>();
      auto players = ui->setup_players();
 
-     bgf::GameEngine<data type> game(board, players, ui);
+     bgf::GameEngine<int> game(board, players, ui);
      game.run();
 
  }
-// void play_infinity() {
-//     auto ui = std::make_shared<InfinityUI>();
-//     auto board = std::make_shared<InfinityBoard>();
-//     auto players = ui->setup_players();
-//
-//     bgf::GameEngine<data type> game(board, players, ui);
-//     game.run();
+ void play_infinity() {
+     auto ui = std::make_shared<InfinityUI>();
+     auto board = std::make_shared<InfinityBoard>();
+     auto players = ui->setup_players();
 
-// }
+     bgf::GameEngine<char> game(board, players, ui);
+     game.run();
+
+}
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -57,10 +58,10 @@ int main() {
             play_xo();
             break;
         case 2:
-            // play_numerical();
+             play_numerical();
             break;
         case 3:
-            // play_infinity();
+             play_infinity();
              break;
         default:
             std::cout << "Invalid choice. Try again.\n";
