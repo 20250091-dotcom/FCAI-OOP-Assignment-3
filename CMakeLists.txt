@@ -8,4 +8,5 @@ add_executable(FCAI_OOP_Assignment_3
         main.cpp
         XO_Game.cpp
         Infinity_XO.cpp
+        Numerical_XO.cpp
 )

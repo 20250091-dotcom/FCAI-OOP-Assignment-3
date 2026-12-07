@@ -163,20 +163,3 @@ optional<Move<int>> NumericalUI::get_human_move(const Player<int>& player) {
     }
     return Move<int>(row, column, number);
 }
-
-void play_numerical() {
-    auto ui = make_shared<NumericalUI>();
-    auto board = make_shared<NumericalBoard>();
-    ui->display_message("Numerical Tic-Tac-Toe");
-    ui->display_message("Complete a line of three numbers that adds up to 15. 0 means empty.");
-
-    try {
-        auto players = ui->setup_players();
-        GameEngine<int> game(board, players, ui);
-        game.run();
-    }
-    catch (const EndOfInput&) {
-        ui->display_message("Game ended: no more input.");
-    }
-}
-
