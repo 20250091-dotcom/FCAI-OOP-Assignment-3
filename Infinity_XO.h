@@ -1,6 +1,4 @@
-//
-// Created by israa on 04/12/2026.
-//
+
 #pragma once
 #include "BoardGame_Framework.h"
 #include <array>
