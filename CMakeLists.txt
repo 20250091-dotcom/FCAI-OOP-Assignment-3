@@ -11,4 +11,10 @@ add_executable(FCAI_OOP_Assignment_3
         Numerical_XO.cpp
         Memory_XO.h
         Memory_XO.cpp
+        SUS_Game.cpp
+        SUS_Game.h
+        FourInARow_Game.cpp
+        FourInARow_Game.h
+        SmartAI_Player.h
+        SmartAI_Player.cpp
 )

@@ -2,13 +2,15 @@
 #define GAME_MENU_H
 
 class GameMenu {
-    public:
+public:
     void displayMenu() const;
     void run();
 
-    private:
+private:
     void playNumerical();
     void playInfinity();
+    void playSUS();
+    void playFourInARow();
 };
 
 #endif
