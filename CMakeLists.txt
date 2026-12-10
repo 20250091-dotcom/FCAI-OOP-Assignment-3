@@ -9,4 +9,6 @@ add_executable(FCAI_OOP_Assignment_3
         menu.h
         Infinity_XO.cpp
         Numerical_XO.cpp
+        Memory_XO.h
+        Memory_XO.cpp
 )
