@@ -4,20 +4,31 @@
 #include "Infinity_XO.h"
 #include "SUS_Game.h"
 #include "FourInARow_Game.h"
+#include "Memory_XO.h"
 
 #include <iostream>
 #include <limits>
 #include <memory>
+
+#include "FiveByFive_XO.h"
+#include "Word_XO.h"
 
 void GameMenu::displayMenu() const {
 
     std::cout << "\n==============================\n"
               << "   FCAI Board Games Menu\n"
               << "==============================\n"
-              << "1. Numerical Tic-Tac-Toe\n"
-              << "2. Infinity  Tic-Tac-Toe\n"
-              << "3. SUS\n"
-              << "4. Four-in-a-row\n"
+              << "1. SUS\n"
+              << "2. Four-in-a-row\n"
+              << "3. 5X5 Tic-Tac-Tae\n"
+              << "4. Word Tic-Tac-Toe\n"
+              << "5. Misere Tic-Tac-Toe\n"
+              << "6. Diamond Tic-Tac-Toe\n"
+              << "7. 4X4 Tic-Tac-Toe\n"
+              << "8. Pyramid Tic-Tac-Toe\n"
+              << "9. Numerical Tic-Tac-Toe\n"
+              << "10. Infinity Tic-Tac-Toe\n"
+              << "11. Memory Tic-Tac-Toe\n"
               << "0. Exit\n"
               << "Choose a game: ";
 
@@ -42,16 +53,26 @@ void GameMenu::run() {
 
         switch (choice) {
             case 1:
-                playNumerical();
-                break;
-            case 2:
-                playInfinity();
-                break;
-            case 3:
                 playSUS();
                 break;
-            case 4:
+            case 2:
                 playFourInARow();
+                break;
+            case 3:
+                playFiveByFive();
+                break;
+            case 4:
+                playWord();
+                break;
+
+            case 9:
+                playNumerical();
+                break;
+            case 10:
+                playInfinity();
+                break;
+            case 11:
+                playMemory();
                 break;
 
             default:
@@ -103,4 +124,31 @@ void GameMenu::playFourInARow() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 
+}
+
+void GameMenu::playMemory() {
+    auto ui = std::make_shared<bgf::MemoryUI>();
+    auto board = std::make_shared<bgf::MemoryBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void GameMenu::playFiveByFive() {
+    auto ui = std::make_shared<bgf::FiveByFiveUI>();
+    auto board = std::make_shared<bgf::FiveByFiveBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void GameMenu::playWord() {
+    auto ui = std::make_shared<bgf::WordUI>();
+    auto board = std::make_shared<bgf::WordBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }

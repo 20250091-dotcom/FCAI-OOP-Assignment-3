@@ -28,18 +28,53 @@ bool MemoryBoard::update_board(const Move<char>& move) {
 }
 
 bool MemoryBoard::is_win(const Player<char>& player) const {
-    (void)player;
+   char sym = player.get_symbol();
+
+    for (int i = 0; i < 3; ++i) {
+        if (board[i][0] == sym && board[i][1] == sym && board[i][2] == sym) {
+            return true;
+        }
+        if (board[0][i] == sym && board[1][i] == sym && board[2][i] == sym) {
+            return true;
+        }
+    }
+
+    if (board[0][0] == sym && board[1][1] == sym && board[2][2] == sym) {
+        return true;
+    }
+    if (board[0][2] == sym && board[1][1] == sym && board[2][0] == sym) {
+        return true;
+    }
     return false;
+
 }
 
 bool MemoryBoard::is_lose(const Player<char>& player) const {
-    (void)player;
+    char opp = (player.get_symbol()=='X')?'O':'X';
+
+    for (int i = 0; i < 3; ++i) {
+        if (board[i][0]== opp && board[i][1] == opp && board[i][2] == opp) {
+            return true;
+        }
+
+        if (board[0][i]== opp && board[1][i] == opp && board[2][i] == opp) {
+            return true;
+        }
+    }
+        if (board[0][0]== opp && board[1][1] == opp && board[2][2] == opp) {
+            return true;
+        }
+        if (board[0][2]== opp && board[1][1] == opp && board[2][0] == opp) {
+            return true;
+        }
+
+
     return false;
 }
 
 bool MemoryBoard::is_draw(const Player<char>& player) const {
-    (void)player;
-    return false;
+    return(n_moves == 9 && !is_win(player) && !is_lose(player));
+
 }
 
 std::vector<Move<char>> MemoryBoard::get_valid_moves(char symbol) const {

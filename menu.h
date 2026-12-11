@@ -11,6 +11,9 @@ private:
     void playInfinity();
     void playSUS();
     void playFourInARow();
+    void playMemory();
+    void playFiveByFive();
+    void playWord();
 };
 
 #endif
