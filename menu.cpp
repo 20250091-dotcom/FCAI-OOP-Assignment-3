@@ -66,9 +66,8 @@ void GameMenu::run() {
                 playWord();
                 break;
             case 5:
-            play_misere();
-            break;
-            
+                play_misere();
+                break;
             case 9:
                 playNumerical();
                 break;
