@@ -4,7 +4,8 @@
 #include "Infinity_XO.h"
 #include "SUS_Game.h"
 #include "FourInARow_Game.h"
-#include "Memory_XO.h"
+#include "Memory_XO.h" 
+#include "Misere_XO.h"
 
 #include <iostream>
 #include <limits>
@@ -64,7 +65,10 @@ void GameMenu::run() {
             case 4:
                 playWord();
                 break;
-
+            case 5:
+            play_misere();
+            break;
+            
             case 9:
                 playNumerical();
                 break;
