@@ -13,7 +13,8 @@ private:
     void playFourInARow();
     void playMemory();
     void playFiveByFive();
-    void playWord();
+    void playWord(); 
+    void play_misere();
 };
 
 #endif
