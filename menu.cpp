@@ -6,6 +6,7 @@
 #include "FourInARow_Game.h"
 #include "Memory_XO.h" 
 #include "Misere_XO.h"
+#include "Diamond_XO.h" 
 
 #include <iostream>
 #include <limits>
@@ -67,6 +68,9 @@ void GameMenu::run() {
                 break;
             case 5:
                 play_misere();
+                break;
+            case 6 : 
+                play_diamond();
                 break;
             case 9:
                 playNumerical();
