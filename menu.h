@@ -15,6 +15,8 @@ private:
     void playFiveByFive();
     void playWord(); 
     void play_misere();
+    void playFourByFour();
+    void playPyramid();
 };
 
 #endif

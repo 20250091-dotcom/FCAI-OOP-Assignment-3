@@ -5,6 +5,8 @@
 #include <cctype>
 #include <limits>
 #include <vector>
+#include "FourByFour.h"
+#include "Pyramid_XO.h"
 
 namespace bgf {
 
@@ -146,7 +148,13 @@ int SmartAIPlayer::evaluate_board(Board<char>& b, bool maximizing) const {
     if (dynamic_cast<FourInARowBoard*>(&b) != nullptr) {
         return evaluate_four_in_a_row(b, ai_sym, opp);
     }
-
+    if (dynamic_cast<FourByFourBoard*>(&b) != nullptr) {
+        FourByFourBoard* four_by_four = dynamic_cast<FourByFourBoard*>(&b);
+        return four_by_four->evaluate_board(ai_sym, opp);
+    }
+    if (auto* pyramid = dynamic_cast<PyramidBoard*>(&b)) {
+        return pyramid->evaluate_board(ai_sym, opp);
+    }
     return 0;
 }
 
