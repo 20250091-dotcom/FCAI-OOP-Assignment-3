@@ -1,5 +1,4 @@
 #include "FourInARow_Game.h"
-#include "SmartAI_Player.h"
 #include <cctype>
 #include <iostream>
 #include <limits>
@@ -129,11 +128,19 @@ std::array<std::shared_ptr<Player<char>>, 2> FourInARowUI::setup_players() {
         if (name.empty()) {
             name = labels[i];
         }
-        PlayerType type = prompt_player_type(labels[i]);
 
-        if (type == PlayerType::AI) {
-            players[i] = std::make_shared<SmartAIPlayer>(name, symbols[i]);
-        } else if (type == PlayerType::RANDOM) {
+        int choice = 1;
+        std::cout << "Choose " << labels[i] << " type:\n"
+                  << "1. Human\n"
+                  << "2. Random\n"
+                  << "Enter choice: ";
+        if (!(std::cin >> choice)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            choice = 1;
+        }
+
+        if (choice == 2) {
             players[i] = std::make_shared<RandomPlayer<char>>(name, symbols[i]);
         } else {
             players[i] = std::make_shared<Player<char>>(name, symbols[i], PlayerType::HUMAN);
