@@ -4,16 +4,18 @@
 #include "Infinity_XO.h"
 #include "SUS_Game.h"
 #include "FourInARow_Game.h"
-#include "Memory_XO.h" 
+#include "Memory_XO.h"
 #include "Misere_XO.h"
-#include "Diamond_XO.h" 
+#include "Diamond_XO.h"
+#include "FourByFour.h"
+#include "FiveByFive_XO.h"
+#include "Word_XO.h"
+#include "Pyramid_XO.h"
 
 #include <iostream>
 #include <limits>
 #include <memory>
 
-#include "FiveByFive_XO.h"
-#include "Word_XO.h"
 
 void GameMenu::displayMenu() const {
 
@@ -66,11 +68,17 @@ void GameMenu::run() {
             case 4:
                 playWord();
                 break;
-            case 5:
+            /*case 5:
                 play_misere();
                 break;
             case 6 : 
                 play_diamond();
+                */
+            case 7:
+                playFourByFour();
+                break;
+            case 8:
+                playPyramid();
                 break;
             case 9:
                 playNumerical();
@@ -154,6 +162,24 @@ void GameMenu::playFiveByFive() {
 void GameMenu::playWord() {
     auto ui = std::make_shared<bgf::WordUI>();
     auto board = std::make_shared<bgf::WordBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void GameMenu::playFourByFour() {
+    auto ui = std::make_shared<FourByFourUI>();
+    auto board = std::make_shared<FourByFourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void GameMenu::playPyramid() {
+    auto ui = std::make_shared<PyramidUI>();
+    auto board = std::make_shared<PyramidBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
