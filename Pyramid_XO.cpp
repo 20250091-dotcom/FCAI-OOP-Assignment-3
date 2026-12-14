@@ -1,5 +1,4 @@
 #include "Pyramid_XO.h"
-#include "SmartAI_Player.h"
 #include <iostream>
 #include <limits>
 #include <algorithm>
@@ -178,10 +177,6 @@ PyramidUI::setup_players() {
             case bgf::PlayerType::RANDOM:
                 return std::make_shared<bgf::RandomPlayer<char>>(
                     name, symbol);
-
-            case bgf::PlayerType::AI:
-                return std::make_shared<bgf::SmartAIPlayer>(
-                    name, symbol, 5);
 
             case bgf::PlayerType::HUMAN:
             default:

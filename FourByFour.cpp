@@ -6,7 +6,6 @@
 #include <iostream>
 #include <limits>
 #include <cstdlib>
-#include "SmartAI_Player.h"
 
 namespace {
     constexpr int BOARD_SIZE = 4;
@@ -251,13 +250,7 @@ FourByFourUI::setup_players() {
 
         bgf::PlayerType type = prompt_player_type(name);
 
-        if (type == bgf::PlayerType::AI) {
-
-            players[i] = std::make_shared<bgf::SmartAIPlayer>(
-                name, symbols[i], 5
-            );
-        }
-        else if (type == bgf::PlayerType::RANDOM) {
+        if (type == bgf::PlayerType::RANDOM) {
 
             players[i] = std::make_shared<bgf::RandomPlayer<char>>(
                 name, symbols[i]

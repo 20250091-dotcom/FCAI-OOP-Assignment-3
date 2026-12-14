@@ -37,8 +37,6 @@ add_executable(FCAI_OOP_Assignment_3
         Misere_XO.cpp
         Misere_XO.h
 
-        SmartAI_Player.cpp
-        SmartAI_Player.h
         Pyramid_XO.cpp
         Pyramid_XO.h
 )
